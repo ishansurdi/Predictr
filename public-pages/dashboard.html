@@ -252,6 +252,165 @@
         <div class="h-50"></div>
       </section>
 
+      <section id="section-simulation" class="hidden">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl md:text-2xl font-bold">Trading Simulation</h2>
+          <div class="flex items-center gap-3">
+            <div class="bg-success/10 text-success px-3 py-1 rounded-lg text-sm font-medium flex items-center gap-2">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+              </span>
+              Live Market Simulation
+            </div>
+            <!-- <button id="resetSimulation" class="bg-white text-black px-4 py-2 rounded-lg transition-colors font-medium border hover:bg-[#b2e0d4]">
+              Reset Portfolio
+            </button> -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white border border-gray-100 rounded-2xl p-5 card-hover">
+            <div class="text-sm text-gray-500">Virtual Cash</div>
+            <div id="sim-cash" class="text-2xl font-semibold mt-1 text-brand-blue">$100,000</div>
+          </div>
+          <div class="bg-white border border-gray-100 rounded-2xl p-5 card-hover">
+            <div class="text-sm text-gray-500">Portfolio Value</div>
+            <div id="sim-portfolio" class="text-2xl font-semibold mt-1">$125,750</div>
+          </div>
+          <div class="bg-white border border-gray-100 rounded-2xl p-5 card-hover">
+            <div class="text-sm text-gray-500">Total P/L</div>
+            <div id="sim-pl" class="text-2xl font-semibold mt-1 text-success">+$25,750</div>
+          </div>
+          <div class="bg-white border border-gray-100 rounded-2xl p-5 card-hover">
+            <div class="text-sm text-gray-500">Win Rate</div>
+            <div id="sim-winrate" class="text-2xl font-semibold mt-1">73.5%</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <div class="bg-white border border-gray-100 rounded-2xl p-4">
+            <h3 class="font-semibold mb-3">Execute Trade</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="text-sm text-gray-600">Stock Symbol</label>
+                <input id="simTradeSymbol" class="mt-1 w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="AAPL" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-sm text-gray-600">Quantity</label>
+                  <input id="simTradeQty" type="number" class="mt-1 w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="100" />
+                </div>
+                <div>
+                  <label class="text-sm text-gray-600">Price</label>
+                  <input id="simTradePrice" type="number" step="0.01" class="mt-1 w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="150.00" />
+                </div>
+              </div>
+              <!--Run Simulation Button-->
+              <button id="simExecuteBtn" class="bg-brand-blue text-white px-6 py-2 rounded-lg transition-colors font-medium w-full hover:bg-brand-blue/90 text-sm mt-2" style="background-color: #387ef5 !important; color: white !important; display: block !important; width: 100% !important;">
+                Run Simulation
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-2xl p-4">
+            <h3 class="font-semibold mb-3">Simulation Results</h3>
+            <div class="space-y-3">
+              <div class="bg-brand-light rounded-lg p-3">
+                <div class="text-xs text-gray-500 mb-1">Initial Investment</div>
+                <div id="sim-result-investment" class="text-lg font-semibold text-brand-navy">--</div>
+              </div>
+              <div class="bg-brand-light rounded-lg p-3">
+                <div class="text-xs text-gray-500 mb-1">Predicted Value</div>
+                <div id="sim-result-predicted" class="text-lg font-semibold text-brand-blue">--</div>
+              </div>
+              <div class="bg-brand-light rounded-lg p-3">
+                <div class="text-xs text-gray-500 mb-1">Estimated Profit</div>
+                <div id="sim-result-profit" class="text-lg font-semibold text-success">--</div>
+              </div>
+              <div class="bg-brand-light rounded-lg p-3">
+                <div class="text-xs text-gray-500 mb-1">ROI (%)</div>
+                <div id="sim-result-roi" class="text-lg font-semibold text-warning">--</div>
+              </div>
+              <div class="bg-brand-light rounded-lg p-3">
+                <div class="text-xs text-gray-500 mb-1">Risk Level</div>
+                <div id="sim-result-risk" class="text-lg font-semibold text-muted">--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-2xl p-4">
+            <h3 class="font-semibold mb-3">Portfolio Performance</h3>
+            <div class="h-40 w-full">
+              <canvas id="simPerformanceChart" class="w-full h-full"></canvas>
+            </div>
+            <div class="mt-2 text-xs text-gray-500">
+              30-day portfolio value trend
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-2xl">
+          <div class="p-5 border-b border-gray-100">
+            <h3 class="font-semibold">Recent Trades</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-brand-light text-gray-600">
+                <tr>
+                  <th class="text-left p-3">Date & Time</th>
+                  <th class="text-left p-3">Symbol</th>
+                  <th class="text-right p-3">Quantity</th>
+                  <th class="text-right p-3">Price</th>
+                  <th class="text-right p-3">Total</th>
+                  <th class="text-left p-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="sim-trades-tbody" class="divide-y divide-gray-100">
+                <tr>
+                  <td colspan="6" class="p-4 text-center text-gray-500">Loading trades...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-1 gap-4 mt-6">
+          <div class="bg-white border border-gray-100 rounded-2xl p-4">
+            <h4 class="font-semibold mb-2">Trading Stats</h4>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Total Trades:</span>
+                <span id="stat-total-trades" class="font-medium">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Winning Trades:</span>
+                <span id="stat-winning-trades" class="font-medium text-success">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Losing Trades:</span>
+                <span id="stat-losing-trades" class="font-medium text-danger">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Avg. Trade Size:</span>
+                <span id="stat-avg-trade-size" class="font-medium">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Best Trade:</span>
+                <span id="stat-best-trade" class="font-medium text-success">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Worst Trade:</span>
+                <span id="stat-worst-trade" class="font-medium text-danger">--</span>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+        <div class="h-25"></div>
+      </section>
+
       <section id="section-settings" class="hidden">
         <h2 class="text-xl md:text-2xl font-bold mb-4">Settings</h2>
         <div class="grid md:grid-cols-2 gap-4">
@@ -589,7 +748,7 @@
 
   // ===== Navigation =====
   function showSection(id){
-    ['overview','mystocks','transactions','settings'].forEach(key=>{
+    ['overview','mystocks','transactions','simulation','settings'].forEach(key=>{
       const sec = el('#section-'+key);
       if (!sec) return;
       if (key === id) {
@@ -605,7 +764,19 @@
       a.classList.toggle('shadow', a.dataset.nav===id);
     });
   }
-  els('.nav-item').forEach(a=> a.addEventListener('click', ()=> showSection(a.dataset.nav)));
+  els('.nav-item').forEach(a=> a.addEventListener('click', ()=> {
+    showSection(a.dataset.nav);
+    // Load real data when simulation section is opened
+    if (a.dataset.nav === 'simulation') {
+      setTimeout(() => {
+        fetchPortfolioSummary();
+        fetchPortfolioPerformance();
+        fetchRecentTrades();
+        fetchTradingStats();
+        updateSimulationDisplay();
+      }, 100);
+    }
+  }));
 
   // ===== Modal =====
   const openModal = () => { el('#stockModal').classList.remove('hidden'); };
@@ -865,6 +1036,14 @@
     state.currency = ccy;
     save();
     renderAll();  // now all values will be updated automatically with live rates
+    
+    // Refresh simulation data if on simulation page
+    if (document.getElementById('simPerformanceChart')) {
+      fetchPortfolioSummary();
+      fetchPortfolioPerformance();
+      fetchRecentTrades();
+      fetchTradingStats();
+    }
 }
 
 ['#currencySelect','#currencySelect2'].forEach(id=>{
@@ -1393,23 +1572,23 @@ if (qs('#stockSearchBtn')) {
       });
       
       const data = await response.json();
-      console.log('📈 Price data received:', data);
+      console.log(' Price data received:', data);
       
       if (response.ok && data.currentPrice) {
         currentPriceInput.value = parseFloat(data.currentPrice).toFixed(2);
         currentPriceInput.placeholder = parseFloat(data.currentPrice).toFixed(2);
-        console.log('✅ Set current price to:', data.currentPrice);
+        console.log(' Set current price to:', data.currentPrice);
         
         // Also update company name if available
         if (data.longName && el('#fCompany')) {
           el('#fCompany').value = data.longName;
-          console.log('✅ Set company name to:', data.longName);
+          console.log(' Set company name to:', data.longName);
         }
         
         // Update currency field if available
         if (data.currency && el('#fCurrency')) {
           el('#fCurrency').value = data.currency;
-          console.log('✅ Set currency to:', data.currency);
+          console.log(' Set currency to:', data.currency);
         }
         
         // Show currency hint to user for buy price
@@ -1417,15 +1596,15 @@ if (qs('#stockSearchBtn')) {
         if (buyPriceInput && data.currency) {
           const currencySymbol = data.currency === 'USD' ? '$' : data.currency === 'EUR' ? '€' : data.currency === 'GBP' ? '£' : '₹';
           buyPriceInput.placeholder = `Enter price in ${data.currency} (${currencySymbol})`;
-          console.log('💡 Updated buy price placeholder for currency:', data.currency);
+          console.log(' Updated buy price placeholder for currency:', data.currency);
         }
       } else {
         currentPriceInput.value = '';
         currentPriceInput.placeholder = 'Price not found';
-        console.log('❌ Failed to fetch price:', data.error || 'Unknown error');
+        console.log(' Failed to fetch price:', data.error || 'Unknown error');
       }
     } catch (error) {
-      console.error('💥 Error fetching price:', error);
+      console.error(' Error fetching price:', error);
       currentPriceInput.value = '';
       currentPriceInput.placeholder = 'Error loading price';
     }
@@ -1545,7 +1724,7 @@ if (qs('#stockSearchBtn')) {
         document.getElementById('rate-status-indicator').title = 'Using default rates (API failed)';
       }
     } catch (error) {
-      console.error('💥 Error fetching exchange rates:', error);
+      console.error(' Error fetching exchange rates:', error);
       document.getElementById('rate-timestamp').textContent = 'Error loading';
       
       // Still update display with default rates on error
@@ -2175,6 +2354,646 @@ function triggerPortfolioPrediction() {
     fetchPrediction(symbol); // fetchPrediction already reads the range dropdown
   }
 }
+
+// ===== SIMULATION FUNCTIONALITY =====
+
+// Simulation state
+let simulationState = {
+  virtualCash: 100000,
+  holdings: [
+    { symbol: 'AAPL', company: 'Apple Inc.', shares: 50, avgCost: 165.00, currentPrice: 175.24 },
+    { symbol: 'TSLA', company: 'Tesla Inc.', shares: 25, avgCost: 255.00, currentPrice: 248.50 },
+    { symbol: 'MSFT', company: 'Microsoft Corp.', shares: 30, avgCost: 370.00, currentPrice: 378.85 },
+    { symbol: 'NVDA', company: 'NVIDIA Corp.', shares: 12, avgCost: 820.00, currentPrice: 875.28 }
+  ],
+  tradeHistory: []
+};
+
+// ===== SIMULATION API FUNCTIONS =====
+
+// Fetch portfolio summary from backend
+async function fetchPortfolioSummary() {
+  try {
+    const userCurrency = state.currency || 'USD';
+    console.log('📊 Fetching portfolio with currency:', userCurrency);
+    const response = await fetch(`/api/simulation/portfolio?currency=${userCurrency}`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      if (result.success) {
+        const data = result.data;
+        console.log('✅ Portfolio data received:', data);
+        
+        // Update UI with real data
+        document.getElementById('sim-cash').textContent = formatCurrency(data.virtual_cash, data.currency);
+        document.getElementById('sim-portfolio').textContent = formatCurrency(data.portfolio_value, data.currency);
+        
+        const plEl = document.getElementById('sim-pl');
+        const plText = (data.total_pl >= 0 ? '+' : '') + formatCurrency(data.total_pl, data.currency);
+        plEl.textContent = plText;
+        plEl.className = data.total_pl >= 0 ? 'text-2xl font-semibold text-success' : 'text-2xl font-semibold text-danger';
+        
+        document.getElementById('sim-winrate').textContent = data.win_rate.toFixed(1) + '%';
+        
+        console.log('✅ Portfolio summary loaded:', data);
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching portfolio summary:', error);
+  }
+}
+
+// Fetch portfolio performance graph data
+async function fetchPortfolioPerformance() {
+  try {
+    const userCurrency = state.currency || 'USD';
+    const response = await fetch(`/api/simulation/performance?days=30&currency=${userCurrency}`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      if (result.success && result.data.chart_data) {
+        updateSimulationChart(result.data.chart_data);
+        console.log('✅ Portfolio performance loaded');
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching portfolio performance:', error);
+  }
+}
+
+// Run simulation for a stock
+async function runStockSimulation(symbol, quantity, price) {
+  try {
+    const userCurrency = state.currency || 'USD';
+    const response = await fetch('/api/simulation/run', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        symbol: symbol,
+        quantity: quantity,
+        price: price,
+        timeframe: 30,
+        currency: userCurrency
+      })
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      if (result.success) {
+        const data = result.data;
+        
+        // Update result fields
+        document.getElementById('sim-result-investment').textContent = formatCurrency(data.initial_investment, data.currency);
+        document.getElementById('sim-result-predicted').textContent = formatCurrency(data.predicted_value, data.currency);
+        
+        const profitEl = document.getElementById('sim-result-profit');
+        profitEl.textContent = (data.estimated_profit >= 0 ? '+' : '') + formatCurrency(data.estimated_profit, data.currency);
+        profitEl.className = data.estimated_profit >= 0 ? 'text-lg font-semibold text-success' : 'text-lg font-semibold text-danger';
+        
+        const roiEl = document.getElementById('sim-result-roi');
+        roiEl.textContent = (data.roi >= 0 ? '+' : '') + data.roi.toFixed(2) + '%';
+        roiEl.className = data.roi >= 0 ? 'text-lg font-semibold text-success' : 'text-lg font-semibold text-danger';
+        
+        const riskEl = document.getElementById('sim-result-risk');
+        riskEl.textContent = data.risk_level;
+        const riskColors = {
+          'Low': 'text-success',
+          'Medium': 'text-warning',
+          'High': 'text-danger'
+        };
+        riskEl.className = 'text-lg font-semibold ' + (riskColors[data.risk_level] || 'text-gray-500');
+        
+        console.log('✅ Simulation results:', data);
+        return result;
+      }
+    } else {
+      const error = await response.json();
+      alert('Simulation error: ' + (error.error || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Error running simulation:', error);
+    alert('Failed to run simulation. Please try again.');
+  }
+}
+
+// Helper function to format currency
+function formatCurrency(amount, currency = 'USD') {
+  const symbols = {
+    'USD': '$',
+    'EUR': '€',
+    'GBP': '£',
+    'INR': '₹',
+    'JPY': '¥'
+  };
+  
+  const symbol = symbols[currency] || currency + ' ';
+  return symbol + Math.abs(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Update simulation chart with real data
+function updateSimulationChart(chartData) {
+  const ctx = document.getElementById('simPerformanceChart');
+  if (!ctx) return;
+  
+  // Destroy existing chart if it exists
+  const existingChart = Chart.getChart(ctx);
+  if (existingChart) {
+    existingChart.destroy();
+  }
+  
+  const labels = chartData.map(d => {
+    const date = new Date(d.date);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  });
+  const values = chartData.map(d => d.value);
+  
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Portfolio Value',
+        data: values,
+        borderColor: '#387ef5',
+        backgroundColor: 'rgba(56, 126, 245, 0.1)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: {
+        padding: {
+          top: 5,
+          bottom: 5,
+          left: 5,
+          right: 5
+        }
+      },
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          display: true,
+          grid: {
+            display: false
+          },
+          ticks: {
+            maxTicksLimit: 6,
+            font: {
+              size: 10
+            }
+          }
+        },
+        y: {
+          display: true,
+          grid: {
+            color: 'rgba(0,0,0,0.05)'
+          },
+          ticks: {
+            maxTicksLimit: 5,
+            font: {
+              size: 10
+            },
+            callback: function(value) {
+              return '$' + (value / 1000).toFixed(0) + 'K';
+            }
+          }
+        }
+      },
+      elements: {
+        point: {
+          radius: 1,
+          hoverRadius: 3
+        }
+      }
+    }
+  });
+}
+
+// Fetch and display recent trades
+async function fetchRecentTrades() {
+  try {
+    const response = await fetch('/api/simulation/trades?limit=10', {
+      method: 'GET',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      if (result.success) {
+        const trades = result.data.trades;
+        const tbody = document.getElementById('sim-trades-tbody');
+        
+        if (!tbody) return;
+        
+        if (trades.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No trades yet. Start trading to see your history!</td></tr>';
+          return;
+        }
+        
+        // Clear loading message
+        tbody.innerHTML = '';
+        
+        // Add each trade
+        trades.forEach(trade => {
+          const row = document.createElement('tr');
+          
+          // Format timestamp
+          const date = new Date(trade.timestamp);
+          const formattedDate = date.toLocaleDateString('en-US', { 
+            month: 'short', 
+            day: 'numeric' 
+          }) + ', ' + date.toLocaleTimeString('en-US', { 
+            hour: 'numeric', 
+            minute: '2-digit', 
+            hour12: true 
+          });
+          
+          // Format currency
+          const userCurrency = state.currency || 'USD';
+          const currencySymbol = {'USD': '$', 'EUR': '€', 'GBP': '£', 'INR': '₹', 'JPY': '¥'}[userCurrency] || '$';
+          
+          row.innerHTML = `
+            <td class="p-3">${formattedDate}</td>
+            <td class="p-3 font-medium">${trade.symbol}</td>
+            <td class="p-3 text-right">${trade.quantity}</td>
+            <td class="p-3 text-right">${currencySymbol}${trade.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+            <td class="p-3 text-right">${currencySymbol}${trade.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+            <td class="p-3"><span class="bg-success/10 text-success px-2 py-1 rounded text-xs">${trade.status}</span></td>
+          `;
+          
+          tbody.appendChild(row);
+        });
+        
+        console.log('✅ Recent trades loaded:', trades.length);
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching recent trades:', error);
+    const tbody = document.getElementById('sim-trades-tbody');
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">Unable to load trades. Please try again.</td></tr>';
+    }
+  }
+}
+
+// Fetch and display trading statistics
+async function fetchTradingStats() {
+  try {
+    const userCurrency = state.currency || 'USD';
+    const response = await fetch(`/api/simulation/stats?currency=${userCurrency}`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      if (result.success) {
+        const stats = result.data;
+        const currencySymbol = {'USD': '$', 'EUR': '€', 'GBP': '£', 'INR': '₹', 'JPY': '¥'}[stats.currency] || '$';
+        
+        // Update all stat fields
+        document.getElementById('stat-total-trades').textContent = stats.total_trades;
+        document.getElementById('stat-winning-trades').textContent = stats.winning_trades;
+        document.getElementById('stat-losing-trades').textContent = stats.losing_trades;
+        
+        // Format currency values
+        document.getElementById('stat-avg-trade-size').textContent = 
+          currencySymbol + stats.avg_trade_size.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        const bestTradeEl = document.getElementById('stat-best-trade');
+        bestTradeEl.textContent = (stats.best_trade >= 0 ? '+' : '') + 
+          currencySymbol + stats.best_trade.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        const worstTradeEl = document.getElementById('stat-worst-trade');
+        worstTradeEl.textContent = (stats.worst_trade >= 0 ? '+' : '') + 
+          currencySymbol + stats.worst_trade.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        console.log('✅ Trading stats loaded:', stats);
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching trading stats:', error);
+  }
+}
+
+// Initialize simulation performance chart
+function initSimulationChart() {
+  const ctx = document.getElementById('simPerformanceChart');
+  if (!ctx) return;
+  
+  // Generate sample performance data for the last 30 days
+  const labels = [];
+  const data = [];
+  let baseValue = 100000;
+  
+  for (let i = 29; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    
+    // Simulate portfolio growth with some volatility
+    const change = (Math.random() - 0.45) * 0.02; // Slight upward bias
+    baseValue = baseValue * (1 + change);
+    data.push(baseValue);
+  }
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Portfolio Value',
+        data: data,
+        borderColor: '#387ef5',
+        backgroundColor: 'rgba(56, 126, 245, 0.1)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: {
+        padding: {
+          top: 5,
+          bottom: 5,
+          left: 5,
+          right: 5
+        }
+      },
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          display: true,
+          grid: {
+            display: false
+          },
+          ticks: {
+            maxTicksLimit: 6,
+            font: {
+              size: 10
+            }
+          }
+        },
+        y: {
+          display: true,
+          grid: {
+            color: 'rgba(0,0,0,0.05)'
+          },
+          ticks: {
+            maxTicksLimit: 5,
+            font: {
+              size: 10
+            },
+            callback: function(value) {
+              return '$' + (value / 1000).toFixed(0) + 'K';
+            }
+          }
+        }
+      },
+      elements: {
+        point: {
+          radius: 1,
+          hoverRadius: 3
+        }
+      }
+    }
+  });
+}
+
+// Calculate simulation metrics
+function calculateSimulationMetrics() {
+  let totalValue = simulationState.virtualCash;
+  let totalInvested = 0;
+  
+  simulationState.holdings.forEach(holding => {
+    const marketValue = holding.shares * holding.currentPrice;
+    const costBasis = holding.shares * holding.avgCost;
+    totalValue += marketValue;
+    totalInvested += costBasis;
+  });
+  
+  const totalPL = totalValue - 100000; // Starting amount was $100,000
+  const winRate = 73.5; // Sample win rate
+  
+  return { totalValue, totalPL, winRate };
+}
+
+// Update simulation display
+function updateSimulationDisplay() {
+  const metrics = calculateSimulationMetrics();
+  
+  if (document.getElementById('sim-cash')) {
+    document.getElementById('sim-cash').textContent = '$' + simulationState.virtualCash.toLocaleString();
+  }
+  if (document.getElementById('sim-portfolio')) {
+    document.getElementById('sim-portfolio').textContent = '$' + metrics.totalValue.toLocaleString();
+  }
+  
+  const plElement = document.getElementById('sim-pl');
+  if (plElement) {
+    plElement.textContent = (metrics.totalPL >= 0 ? '+' : '') + '$' + metrics.totalPL.toLocaleString();
+    plElement.className = 'text-2xl font-semibold mt-1 ' + (metrics.totalPL >= 0 ? 'text-success' : 'text-danger');
+  }
+  
+  if (document.getElementById('sim-winrate')) {
+    document.getElementById('sim-winrate').textContent = metrics.winRate.toFixed(1) + '%';
+  }
+}
+
+// Execute simulation trade
+function executeSimulationTrade(type) {
+  const symbol = document.getElementById('simTradeSymbol').value.trim().toUpperCase();
+  const quantity = parseInt(document.getElementById('simTradeQty').value) || 0;
+  const price = parseFloat(document.getElementById('simTradePrice').value) || 0;
+  
+  if (!symbol || quantity <= 0 || price <= 0) {
+    alert('Please enter valid trade details');
+    return;
+  }
+  
+  const totalCost = quantity * price;
+  
+  if (type === 'BUY') {
+    if (totalCost > simulationState.virtualCash) {
+      alert('Insufficient virtual cash for this trade');
+      return;
+    }
+    
+    // Deduct cash
+    simulationState.virtualCash -= totalCost;
+    
+    // Add to holdings or update existing position
+    const existingHolding = simulationState.holdings.find(h => h.symbol === symbol);
+    if (existingHolding) {
+      const totalShares = existingHolding.shares + quantity;
+      const totalCost = (existingHolding.shares * existingHolding.avgCost) + (quantity * price);
+      existingHolding.avgCost = totalCost / totalShares;
+      existingHolding.shares = totalShares;
+      existingHolding.currentPrice = price; // Update current price
+    } else {
+      simulationState.holdings.push({
+        symbol: symbol,
+        company: symbol + ' Corp.', // Simplified company name
+        shares: quantity,
+        avgCost: price,
+        currentPrice: price
+      });
+    }
+    
+  } else if (type === 'SELL') {
+    const existingHolding = simulationState.holdings.find(h => h.symbol === symbol);
+    if (!existingHolding || existingHolding.shares < quantity) {
+      alert('Insufficient shares to sell');
+      return;
+    }
+    
+    // Add cash
+    simulationState.virtualCash += totalCost;
+    
+    // Update holdings
+    existingHolding.shares -= quantity;
+    if (existingHolding.shares === 0) {
+      simulationState.holdings = simulationState.holdings.filter(h => h.symbol !== symbol);
+    }
+  }
+  
+  // Add to trade history
+  const trade = {
+    date: new Date(),
+    symbol: symbol,
+    type: type,
+    quantity: quantity,
+    price: price,
+    total: totalCost,
+    status: 'Filled'
+  };
+  simulationState.tradeHistory.unshift(trade); // Add to beginning of array
+  
+  // Update display
+  updateSimulationDisplay();
+  
+  // Clear form
+  document.getElementById('simTradeSymbol').value = '';
+  document.getElementById('simTradeQty').value = '';
+  document.getElementById('simTradePrice').value = '';
+  
+  alert(`${type} order executed successfully!`);
+}
+
+
+
+// Sell simulation holding
+function sellSimulationHolding(symbol) {
+  const holding = simulationState.holdings.find(h => h.symbol === symbol);
+  if (!holding) return;
+  
+  // Pre-fill the sell form
+  document.getElementById('simTradeSymbol').value = symbol;
+  document.getElementById('simTradeQty').value = holding.shares;
+  document.getElementById('simTradePrice').value = holding.currentPrice.toFixed(2);
+  
+  // Scroll to trading panel
+  const tradingPanel = document.querySelector('#section-simulation .bg-white.border.border-gray-100.rounded-2xl.p-5');
+  if (tradingPanel) {
+    tradingPanel.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Reset simulation
+function resetSimulation() {
+  if (!confirm('Are you sure you want to reset your simulation portfolio? This will clear all trades and reset your cash to $100,000.')) {
+    return;
+  }
+  
+  simulationState.virtualCash = 100000;
+  simulationState.holdings = [
+    { symbol: 'AAPL', company: 'Apple Inc.', shares: 50, avgCost: 165.00, currentPrice: 175.24 },
+    { symbol: 'TSLA', company: 'Tesla Inc.', shares: 25, avgCost: 255.00, currentPrice: 248.50 },
+    { symbol: 'MSFT', company: 'Microsoft Corp.', shares: 30, avgCost: 370.00, currentPrice: 378.85 },
+    { symbol: 'NVDA', company: 'NVIDIA Corp.', shares: 12, avgCost: 820.00, currentPrice: 875.28 }
+  ];
+  simulationState.tradeHistory = [];
+  
+  updateSimulationDisplay();
+  
+  
+  alert('Simulation portfolio has been reset to default state!');
+}
+
+// Add event listeners for simulation when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize simulation event listeners
+  setTimeout(() => {
+    const simExecuteBtn = document.getElementById('simExecuteBtn');
+    const resetBtn = document.getElementById('resetSimulation');
+    
+    if (simExecuteBtn) {
+      simExecuteBtn.addEventListener('click', async () => {
+        const symbol = document.getElementById('simTradeSymbol')?.value.trim().toUpperCase();
+        const qty = parseFloat(document.getElementById('simTradeQty')?.value) || 0;
+        const price = parseFloat(document.getElementById('simTradePrice')?.value) || 0;
+        
+        if (!symbol || qty <= 0 || price <= 0) {
+          alert('Please enter valid symbol, quantity, and price');
+          return;
+        }
+        
+        // Show loading state
+        const originalText = simExecuteBtn.textContent;
+        simExecuteBtn.textContent = 'Running Simulation...';
+        simExecuteBtn.disabled = true;
+        
+        // Call backend API
+        await runStockSimulation(symbol, qty, price);
+        
+        // Restore button
+        simExecuteBtn.textContent = originalText;
+        simExecuteBtn.disabled = false;
+      });
+    }
+    
+    if (resetBtn) {
+      resetBtn.addEventListener('click', resetSimulation);
+    }
+    
+    // Initialize chart and display only if we're on the simulation page
+    if (document.getElementById('simPerformanceChart')) {
+      // Load real data from backend
+      fetchPortfolioSummary();
+      fetchPortfolioPerformance();
+      fetchRecentTrades();
+      fetchTradingStats();
+      updateSimulationDisplay();
+    }
+  }, 1000);
+});
+
+// Make functions globally available
+window.sellSimulationHolding = sellSimulationHolding;
+window.executeSimulationTrade = executeSimulationTrade;
+window.resetSimulation = resetSimulation;
 
 </script>
 

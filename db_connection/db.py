@@ -24,7 +24,16 @@ try:
     db.UserStocks.create_index([("user_id", 1)])
     db.UserStocks.create_index([("created_at", -1)])
     
-    print("✅ Database and UserStocks collection initialized successfully")
+    # Ensure SimulationPortfolios collection exists
+    if "SimulationPortfolios" not in db.list_collection_names():
+        db.create_collection("SimulationPortfolios")
+        print("✅ SimulationPortfolios collection created")
+    
+    # Create indexes for SimulationPortfolios
+    db.SimulationPortfolios.create_index([("user_id", 1)], unique=True)
+    db.SimulationPortfolios.create_index([("updated_at", -1)])
+    
+    print("✅ Database and collections initialized successfully")
 except Exception as e:
-    print(f"⚠️  Warning: Could not initialize UserStocks collection: {e}")
-    print("   Collection will be created automatically when first document is inserted")
+    print(f"⚠️  Warning: Could not initialize collections: {e}")
+    print("   Collections will be created automatically when first document is inserted")
